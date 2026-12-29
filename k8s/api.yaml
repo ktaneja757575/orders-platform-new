@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: orders-api}
+  template:
+    metadata:
+      labels: {app: orders-api}
+    spec:
+      containers:
+        - name: api
+          image: 934754532254.dkr.ecr.ca-central-1.amazonaws.com/orders-api:v2
+          imagePullPolicy: IfNotPresent
+          ports:
+          - containerPort: 8081
+          envFrom:
+          - secretRef: {name: orders-secret}
+          livenessProbe:
+            httpGet: {path: /healthz , port: 8081}
+            periodSeconds: 10
+          readinessProbe:
+            httpGet: {path: /readyz, port: 8081}
+            periodSeconds: 5
+          resources:
+            requests: {cpu: 100m, memory: 64Mi}
+            limits: {memory: 128Mi}
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: orders-api
+  labels: {app: orders-api}
+spec:
+  selector: {app: orders-api}
+  ports:
+  - name: http
+    port: 80
+    targetPort: 8081
