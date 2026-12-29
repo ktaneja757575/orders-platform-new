@@ -14,4 +14,4 @@ jobs:
                 go-version-file: go.mod
             - run: go vet ./...
             - run: go test ./... -race
-            - run: docker build -t orders-api:test
+            - run: docker build -t orders-api:test .
