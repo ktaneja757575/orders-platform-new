@@ -18,7 +18,7 @@ data "aws_iam_policy_document" "trust" {
     condition {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:ktaneja757575@348971864/orders-platform@1515789987:ref:refs/heads/main"]
+      values   = ["repo:OWNER@OWNER_ID/orders-platform-new@REPO_ID:ref:refs/heads/main"]
     }
   }
 }

@@ -1,17 +1,16 @@
 name: ci
-on:
-    pull_request:
-    push:
-        branches: [master]
+on:                                  
+  pull_request:                     
+  workflow_call:                     
 
 jobs:
-    test:
-        runs-on: ubuntu-latest
-        steps:
-            - uses: actions/checkout@v6
-            - uses: actions/setup-go@v6
-              with:
-                go-version-file: go.mod
-            - run: go vet ./...
-            - run: go test ./... -race
-            - run: docker build -t orders-api:test .
+  test:
+    runs-on: ubuntu-latest          
+    steps:
+      - uses: actions/checkout@v6    
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod    
+      - run: go vet ./...           
+      - run: go test ./... -race     
+      - run: docker build -t orders-api:test .   
