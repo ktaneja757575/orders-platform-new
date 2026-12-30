@@ -27,7 +27,7 @@ jobs:
           env:
             IMAGE: ${{ steps.ecr.outputs.registry }}/orders-api:${{ github.sha }}
           run: |
-            docker build -t "$IMAGE"
+            docker build -t "$IMAGE" .
             docker push "$IMAGE"
   deploy:
     needs: push-image
