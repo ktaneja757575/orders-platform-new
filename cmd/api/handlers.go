@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"example.com/orders/internal/store" // our own package: module name + folder
+	"github.com/prometheus/client_golang/prometheus/promhttp"
 )
 
 // api holds what the handlers need
@@ -86,5 +87,6 @@ func (a *api) routes() http.Handler {
 	mux.HandleFunc("GET /readyz", a.readyz)
 	mux.HandleFunc("GET /orders", a.listOrders)
 	mux.HandleFunc("POST /orders", a.createOrder)
-	return mux
+	mux.Handle("GET /metrics", promhttp.Handler())
+	return measure(mux)
 }
