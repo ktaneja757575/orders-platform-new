@@ -12,7 +12,7 @@ spec:
     spec:
       containers:
         - name: api
-          image: 934754532254.dkr.ecr.ca-central-1.amazonaws.com/orders-api:v2
+          image: 934754532254.dkr.ecr.ca-central-1.amazonaws.com/orders-api:daaff748bd29e912e6bf35fdec628969c273f826
           imagePullPolicy: IfNotPresent
           ports:
           - containerPort: 8081
