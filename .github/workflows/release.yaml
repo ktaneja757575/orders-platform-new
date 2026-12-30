@@ -29,6 +29,30 @@ jobs:
           run: |
             docker build -t "$IMAGE"
             docker push "$IMAGE"
-
-
-
+  deploy:
+    needs: push-image
+    runs-on: ubuntu-latest
+    steps:
+        - uses: aws-actions/configure-aws-credentials@v6
+          with:
+            role-to-assume: ${{ vars.CI_ROLE_ARN }}
+            aws-region: ca-central-1
+        - name: Is the Cluster UP?
+          id: cluster
+          run: |
+            if out=$(aws eks describe-cluster --name orders --query cluster.status --output text 2>&1); then
+              echo "up=true" >> "$GITHUB_OUTPUT"
+            elif echo "$out" | grep -q ResourceNotFoundException; then
+              echo "up=false" >> "$GITHUB_OUTPUT"
+              echo "Cluster is switched off. The image is in ECR; deploy by hand later."
+            else
+              echo "$out"
+              exit 1
+            fi
+        - name: Roll out the new Image
+          if: steps.cluster.outputs.up == 'true'
+          run: |
+            ACCOUNT=$(aws sts get-caller-identity --query Account --output text)
+            aws eks update-kubeconfig --name orders
+            kubectl set image deploy/orders-api api=$ACCOUNT.dkr.ecr.ca-central-1.amazonaws.com/orders-api:${{ github.sha }}
+            kubectl rollout status deploy/orders-api --timeout=120s
