@@ -21,7 +21,7 @@ type api struct {
 
 // healthz answers one question: "are you alive?"
 func healthz(w http.ResponseWriter, r *http.Request) {
-	fmt.Fprintln(w, "ok v3")
+	fmt.Fprintln(w, "ok v4")
 }
 
 func (a *api) readyz(w http.ResponseWriter, r *http.Request) {
