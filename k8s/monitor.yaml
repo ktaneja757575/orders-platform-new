@@ -9,5 +9,5 @@ spec:
     matchLabels: {app: orders-api}
   endpoints:
   - port: http
-    path: /metrcis
+    path: /metrics
     interval: 15s
