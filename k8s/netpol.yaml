@@ -1,0 +1,14 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: pg-only-from-api
+spec:
+  podSelector:
+    matchLabels: {app: pg}
+  policyTypes: [Ingress]
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels: {app: orders-api}
+    ports:
+    - port: 5432

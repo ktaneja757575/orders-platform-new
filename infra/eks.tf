@@ -84,3 +84,13 @@ resource "aws_eks_node_group" "main" {
 output "cluster_name" {
   value = var.cluster_on ? aws_eks_cluster.main[0].name : "(cluster is switched off)"
 }
+
+resource "aws_eks_addon" "vpc_cni" {
+  count                       = var.cluster_on ? 1 : 0
+  cluster_name                = aws_eks_cluster.main[0].name
+  addon_name                  = "vpc-cni"
+  configuration_values        = jsonencode({ enableNetworkPolicy = "true" })
+  resolve_conflicts_on_create = "OVERWRITE"
+  resolve_conflicts_on_update = "OVERWRITE"
+  depends_on                  = [aws_eks_node_group.main]
+}
